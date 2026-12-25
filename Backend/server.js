@@ -1,5 +1,5 @@
 require("dotenv").config();
-const app = requie("./src/app.js");
+const app = require("./src/app.js");
 const connectToDB = require("./src/config/database.js");
 const port = process.env.PORT;
 
