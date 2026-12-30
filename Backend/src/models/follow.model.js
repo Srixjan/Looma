@@ -12,6 +12,6 @@ const followSchema = new mongoose.Schema({
     timestamps: true
 })
 
-const followModel = mongoose.model("follows", "followSchema")
+const followModel = mongoose.model("follows", followSchema)
 
 module.exports = followModel;

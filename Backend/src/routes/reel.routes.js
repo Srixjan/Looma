@@ -1,6 +1,6 @@
 const express = require("express");
 const reelRouter = require("express").Router();
-const { createReel, getAllReels, likeReel, unlikeReel } = requre("../controllers/reel.controller.js")
+const { createReel, getAllReels, likeReel, unlikeReel } = require("../controllers/reel.controller.js")
 const identifyUser = require("../middlewares/auth.middleware.js")
 
 const multer = require("multer");

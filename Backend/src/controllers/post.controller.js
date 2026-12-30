@@ -83,6 +83,27 @@ async function likePostController(req, res) {
     })
 }
 
+async function unlikePostController(req, res) {
+    const username = req.user.username
+    const postId = req.params.postId
+
+    if(!postId) {
+        return res.status(404).json({
+            message: "Post not found"
+        })
+    }
+
+    const like = await likeModel.deleteOne({
+        post: postId,
+        user: username
+    });
+
+    res.status(200).json({
+        messag: "Post unliked successfully",
+        like
+    })
+}
+
 module.exports = {
     createPostController,
     getPostController,

@@ -32,7 +32,7 @@ async function createReel (req, res) {
         user: req.user.id
     })
 
-    const reel = await reelModel.findById(createdReel._id).populate("user", "-password").lean();
+    const reel = await reelModel.findById(createdReel._id).populate("users", "-password").lean();
 
     reel.isLiked = false,
     reel.likeCount = 0;
@@ -45,7 +45,7 @@ async function createReel (req, res) {
 
 async function getAllReels(req, res){
     const reels = await Promise.all(
-        (await reelModel.find().populate("user", "-password").sort({ _id: -1 }).lean()).map(
+        (await reelModel.find().populate("users", "-password").sort({ _id: -1 }).lean()).map(
             async (reel) => {
                 const isLiked = await reelLikeModel.findOne({
                     user: req.user.username,
@@ -64,17 +64,49 @@ async function getAllReels(req, res){
     })
 }
 
-async function likeReel(req, res){
-    
+async function likeReel(req, res) {
+    const username = req.user.username
+    const reelId = req.params.reelId
+
+    if(!reelId) {
+        return res.status(404).json({
+            message: "Reel not found"
+        })
+    }
+
+    const like = await reelLikeModel.create({
+        reel: reelId,
+        user: username
+    })
+
+    res.status(200).json({
+        message: "Reel liked successfully",
+        like
+    })
 }
 
-async function unlikeReel(req, res){
+async function unlikeReel(req, res) {
+    const username = req.user.username
+    const reelId = req.params.reelId
 
+    if(!reelId) {
+        return res.status(404).json({
+            message: "Reel not found"
+        })
+    }
+
+    const like = await reelLikeModel.deleteOne({
+        reel: reelId,
+        user: username
+    })
+
+    res.status(200).json({
+        message: "Reel unliked successfully"
+    })
 }
+
 
 module.exports = {
     createReel,
     getAllReels,
-    likeReel,
-    unlikeReel
 }
